@@ -88,7 +88,7 @@ type DuplicateOf = {
 };
 
 const discountOptions: { value: DiscountType; label: string }[] = [
-    { value: '', label: 'Sem desconto' },
+    { value: '', label: 'Nenhum' },
     { value: 'fixed', label: 'Em R$' },
     { value: 'percent', label: 'Em %' },
 ];
@@ -343,6 +343,7 @@ export default function EstimateForm({
                         : 'Escolha o cliente, liste os serviços e salve.'
                 }
                 backHref={estimate ? `/estimates/${estimate.id}` : '/estimates'}
+                backLabel={estimate ? 'Orçamento' : 'Orçamentos'}
             />
 
             <form onSubmit={submit} className="space-y-4">
@@ -778,7 +779,7 @@ export default function EstimateForm({
                         {discountOptions.map((option) => (
                             <label
                                 key={option.value || 'none'}
-                                className="has-checked:bg-card has-checked:text-foreground text-muted-foreground has-focus-visible:ring-ring flex min-h-10 cursor-pointer items-center justify-center rounded-lg px-2 text-sm font-medium transition-colors has-checked:shadow-xs has-focus-visible:ring-2"
+                                className="has-checked:bg-card has-checked:text-foreground text-muted-foreground has-focus-visible:ring-ring flex min-h-10 cursor-pointer items-center justify-center rounded-lg px-2 text-sm font-medium whitespace-nowrap transition-colors has-checked:shadow-xs has-focus-visible:ring-2"
                             >
                                 <input
                                     type="radio"
@@ -848,7 +849,7 @@ export default function EstimateForm({
                             {statusOptions.map((option) => (
                                 <label
                                     key={option.value}
-                                    className="has-checked:bg-card has-checked:text-foreground text-muted-foreground has-focus-visible:ring-ring flex min-h-10 cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-medium transition-colors has-checked:shadow-xs has-focus-visible:ring-2"
+                                    className="has-checked:bg-card has-checked:text-foreground text-muted-foreground has-focus-visible:ring-ring flex min-h-10 cursor-pointer items-center justify-center rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors has-checked:shadow-xs has-focus-visible:ring-2"
                                 >
                                     <input
                                         type="radio"
@@ -1073,36 +1074,31 @@ export default function EstimateForm({
                     )}
                 </FormSection>
 
-                <div className="border-border bg-card sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-10 rounded-2xl border p-4 shadow-lg lg:bottom-4">
-                    {discount > 0 && (
-                        <p className="text-muted-foreground tabular mb-1 flex justify-between gap-4 text-sm">
-                            <span>Subtotal {formatCurrency(subtotal)}</span>
-                            <span>Desconto −{formatCurrency(discount)}</span>
-                        </p>
-                    )}
-                    <div className="mb-3 flex items-baseline justify-between gap-4">
-                        <span className="text-muted-foreground text-sm font-medium">
-                            Total do orçamento
-                        </span>
-                        <span
-                            className="tabular text-2xl font-bold tracking-tight"
-                            aria-live="polite"
+                {/* Rodapé fixo compacto: total e salvar na mesma linha, para sobrar tela para os itens. */}
+                <div className="border-border bg-card/95 sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-10 rounded-2xl border px-4 py-3 shadow-lg backdrop-blur lg:bottom-4">
+                    <div className="flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                            <p className="text-muted-foreground truncate text-xs font-medium">
+                                {discount > 0
+                                    ? 'Total com desconto'
+                                    : 'Total do orçamento'}
+                            </p>
+                            <p
+                                className="tabular truncate text-xl font-bold tracking-tight"
+                                aria-live="polite"
+                            >
+                                {formatCurrency(total)}
+                            </p>
+                        </div>
+                        <Button
+                            type="submit"
+                            size="lg"
+                            className="shrink-0 px-6"
+                            loading={form.processing}
                         >
-                            {formatCurrency(total)}
-                        </span>
+                            {form.processing ? 'Salvando...' : 'Salvar'}
+                        </Button>
                     </div>
-                    <Button
-                        type="submit"
-                        size="lg"
-                        className="w-full"
-                        loading={form.processing}
-                    >
-                        {form.processing
-                            ? 'Salvando...'
-                            : estimate
-                              ? 'Salvar alterações'
-                              : 'Salvar orçamento'}
-                    </Button>
                 </div>
 
                 <div className="pt-1 text-center">

@@ -14,10 +14,6 @@ function usePathname(): string {
 
 export default function AppLayout({ children }: PropsWithChildren) {
     const pathname = usePathname();
-    // O atalho do cabeçalho só aparece onde a página não tem CTA de criação.
-    const showQuickAction =
-        pathname !== '/dashboard' && !pathname.startsWith('/estimates');
-
     return (
         <div className="bg-background text-foreground min-h-dvh">
             <a
@@ -71,16 +67,6 @@ export default function AppLayout({ children }: PropsWithChildren) {
             <header className="border-border bg-background/90 pt-safe sticky top-0 z-20 border-b backdrop-blur lg:hidden">
                 <div className="flex h-14 items-center justify-between gap-3 px-4">
                     <AppBrand />
-                    {showQuickAction && (
-                        <Link
-                            href="/estimates/create"
-                            aria-label="Novo orçamento"
-                            className="bg-primary text-primary-foreground active:bg-primary-hover flex min-h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors"
-                        >
-                            <Plus className="size-4" aria-hidden="true" />
-                            Orçamento
-                        </Link>
-                    )}
                 </div>
             </header>
 

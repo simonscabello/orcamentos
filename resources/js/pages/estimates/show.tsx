@@ -417,21 +417,23 @@ export default function EstimateShow({ estimate }: { estimate: Estimate }) {
                 </section>
             )}
 
-            <div className="border-border bg-card/95 sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-10 mt-4 grid grid-cols-2 gap-3 rounded-2xl border p-3 shadow-lg backdrop-blur lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+            <div className="border-border bg-card/95 sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-10 mt-4 grid grid-cols-[repeat(auto-fit,minmax(8.75rem,1fr))] gap-3 rounded-2xl border p-3 shadow-lg backdrop-blur lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
                 <Button
                     type="button"
                     size="lg"
+                    className="px-3 text-sm sm:text-base"
                     onClick={share}
                     disabled={pdfAction !== null}
                     loading={pdfAction === 'share'}
                 >
                     {pdfAction !== 'share' && <Share2 aria-hidden="true" />}
-                    {pdfAction === 'share' ? 'Gerando PDF...' : 'Compartilhar'}
+                    {pdfAction === 'share' ? 'Gerando...' : 'Compartilhar'}
                 </Button>
                 <Button
                     type="button"
                     size="lg"
                     variant="outline"
+                    className="px-3 text-sm sm:text-base"
                     onClick={download}
                     disabled={pdfAction !== null}
                     loading={pdfAction === 'download'}
@@ -439,7 +441,7 @@ export default function EstimateShow({ estimate }: { estimate: Estimate }) {
                     {pdfAction !== 'download' && (
                         <Download aria-hidden="true" />
                     )}
-                    {pdfAction === 'download' ? 'Gerando PDF...' : 'Baixar PDF'}
+                    {pdfAction === 'download' ? 'Gerando...' : 'Baixar PDF'}
                 </Button>
             </div>
         </>

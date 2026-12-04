@@ -79,6 +79,7 @@ export default function VehicleForm({
                 title={vehicle ? 'Editar veículo' : 'Novo veículo'}
                 description="Só o modelo é obrigatório. Placa e cor ajudam a identificar depois."
                 backHref={cancelHref}
+                backLabel={form.data.customer_id ? 'Cliente' : 'Clientes'}
             />
 
             <form onSubmit={submit} className="space-y-4">
@@ -200,7 +201,7 @@ export default function VehicleForm({
                     </Field>
                 </FormSection>
 
-                <div className="flex flex-col-reverse gap-2 sm:flex-row-reverse">
+                <div className="flex flex-col gap-2 sm:flex-row-reverse">
                     <Button
                         type="submit"
                         size="lg"

@@ -36,6 +36,7 @@ export default function CustomerForm({ customer }: { customer?: Customer }) {
                 title={customer ? 'Editar cliente' : 'Novo cliente'}
                 description="O telefone facilita achar o cliente na busca."
                 backHref={cancelHref}
+                backLabel={customer ? 'Cliente' : 'Clientes'}
             />
 
             <form onSubmit={submit} className="space-y-4">
@@ -82,7 +83,7 @@ export default function CustomerForm({ customer }: { customer?: Customer }) {
                     </Field>
                 </FormSection>
 
-                <div className="flex flex-col-reverse gap-2 sm:flex-row-reverse">
+                <div className="flex flex-col gap-2 sm:flex-row-reverse">
                     <Button
                         type="submit"
                         size="lg"

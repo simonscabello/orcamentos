@@ -141,7 +141,7 @@ export default function Dashboard({ business, estimates, onboarding }: Props) {
                     {greeting()}
                     {name ? `, ${name}` : ''}
                 </h1>
-                <p className="text-muted-foreground mt-1 text-sm">
+                <p className="text-muted-foreground mt-1 text-sm text-pretty">
                     Monte um orçamento em poucos toques e envie para o cliente.
                 </p>
             </header>

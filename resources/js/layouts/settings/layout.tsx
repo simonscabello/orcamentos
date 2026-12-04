@@ -30,21 +30,19 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
                 description="Dados da oficina, conta e preferências."
             />
 
-            <nav
-                aria-label="Seções dos ajustes"
-                className="-mx-4 mb-6 overflow-x-auto px-4 sm:mx-0 sm:px-0"
-            >
-                <ul className="bg-muted flex w-max gap-1 rounded-xl p-1 sm:w-full">
+            {/* As quatro abas cabem lado a lado no celular, sem rolagem escondida. */}
+            <nav aria-label="Seções dos ajustes" className="mb-6">
+                <ul className="bg-muted grid grid-cols-4 gap-1 rounded-xl p-1">
                     {tabs.map((tab) => {
                         const active = pathname.startsWith(tab.href);
 
                         return (
-                            <li key={tab.href} className="sm:flex-1">
+                            <li key={tab.href} className="min-w-0">
                                 <Link
                                     href={tab.href}
                                     aria-current={active ? 'page' : undefined}
                                     className={cn(
-                                        'flex min-h-10 items-center justify-center rounded-lg px-4 text-sm font-medium transition-colors',
+                                        'flex min-h-10 items-center justify-center rounded-lg px-1 text-[0.8125rem] font-medium whitespace-nowrap transition-colors sm:px-4 sm:text-sm',
                                         active
                                             ? 'bg-card text-foreground shadow-xs'
                                             : 'text-muted-foreground hover:text-foreground',

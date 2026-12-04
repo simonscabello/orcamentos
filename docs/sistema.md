@@ -113,6 +113,7 @@ Atalhos por veículo (botões na ficha do cliente):
 - **PWA:** `public/manifest.webmanifest` e `public/sw.js` (registrado em `app.tsx`). O service worker **não** faz cache de páginas autenticadas; mantenha assim.
 - **Formulários:** use `useUnsavedChanges(form.isDirty && !form.processing)` (`resources/js/hooks/use-unsaved-changes.ts`) para avisar antes de sair com alterações não salvas, e `onError: focusFirstError` (`resources/js/lib/form-errors.ts`) para levar o usuário ao primeiro campo com erro. Em páginas que continuam abertas após salvar, chame `form.setDefaults()` no `onSuccess`.
 - **Rótulos de ação:** padronize "Novo cliente", "Novo veículo", "Novo orçamento" e "Editar", sempre com texto visível (evite botões só com ícone).
+- **Layout no celular (teste em 360px e 320px):** texto curto (botões, abas, opções) nunca pode quebrar palavra por palavra. Use `whitespace-nowrap` e, quando duas ações dividem a linha, `grid-cols-[repeat(auto-fit,minmax(…,1fr))]` para empilharem inteiras em telas estreitas. Em páginas com link de volta, o `PageHeader` coloca as ações na linha do "Voltar" e o título ocupa a largura toda. Rodapés fixos devem ser compactos (uma linha), para não esconder o conteúdo.
 - Priorize mobile: alvos de toque grandes e layout em uma coluna. Checklist manual em `docs/manual-test.md`. A avaliação heurística de usabilidade está em `docs/avaliacao-heuristica.md`.
 
 ## Ambiente local

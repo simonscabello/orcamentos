@@ -1,5 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
-import { CarFront, FileText, Pencil, Phone, Plus } from 'lucide-react';
+import { CarFront, Pencil, Phone, Plus } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -105,13 +105,17 @@ export default function CustomerShow({ customer }: { customer: Customer }) {
                                         </Button>
                                     </div>
 
-                                    <div className="mt-2 flex flex-wrap gap-2">
-                                        <Button asChild size="sm">
+                                    {/* Duas colunas iguais quando cabem; no celular estreito, uma embaixo da outra (sem quebrar o texto). */}
+                                    <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(8.5rem,1fr))] gap-2">
+                                        <Button
+                                            asChild
+                                            size="sm"
+                                            className="px-2"
+                                        >
                                             <Link
                                                 href={`/estimates/create?vehicle_id=${vehicle.id}`}
                                                 aria-label={`Novo orçamento para ${vehicle.model}`}
                                             >
-                                                <Plus aria-hidden="true" />
                                                 Novo orçamento
                                             </Link>
                                         </Button>
@@ -120,13 +124,13 @@ export default function CustomerShow({ customer }: { customer: Customer }) {
                                                 asChild
                                                 variant="outline"
                                                 size="sm"
+                                                className="px-2"
                                             >
                                                 <Link
                                                     href={`/estimates?vehicle_id=${vehicle.id}`}
                                                     aria-label={`Ver orçamentos de ${vehicle.model}`}
                                                 >
-                                                    <FileText aria-hidden="true" />
-                                                    Ver orçamentos (
+                                                    Orçamentos (
                                                     {vehicle.estimates_count})
                                                 </Link>
                                             </Button>
