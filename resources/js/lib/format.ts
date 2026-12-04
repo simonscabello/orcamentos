@@ -126,3 +126,49 @@ export const formatPhone = (phone?: string | null) => {
 
     return phone ?? '';
 };
+
+/** Encaixa os caracteres num padrão ("#" = caractere), sem separador sobrando no fim. */
+const applyPattern = (chars: string, pattern: string) => {
+    let result = '';
+    let index = 0;
+
+    for (const symbol of pattern) {
+        if (index >= chars.length) break;
+
+        result += symbol === '#' ? chars[index++] : symbol;
+    }
+
+    return result;
+};
+
+/** Máscara de telefone enquanto digita: (27) 3321-1234 ou (27) 99716-8860. */
+export const maskPhone = (value: string) => {
+    let digits = value.replace(/\D/g, '');
+
+    // Número colado com o código do país (+55).
+    if (digits.length > 11 && digits.startsWith('55')) {
+        digits = digits.slice(2);
+    }
+
+    digits = digits.slice(0, 11);
+
+    return applyPattern(
+        digits,
+        digits.length > 10 ? '(##) #####-####' : '(##) ####-####',
+    );
+};
+
+/**
+ * Máscara de CPF (000.000.000-00) ou CNPJ (00.000.000/0000-00) enquanto digita.
+ * O CNPJ pode ter letras nas 12 primeiras posições (CNPJ alfanumérico).
+ */
+export const maskDocument = (value: string) => {
+    const chars = value
+        .toUpperCase()
+        .replace(/[^0-9A-Z]/g, '')
+        .slice(0, 14);
+
+    return /^\d{0,11}$/.test(chars)
+        ? applyPattern(chars, '###.###.###-##')
+        : applyPattern(chars, '##.###.###/####-##');
+};

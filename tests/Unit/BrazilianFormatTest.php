@@ -30,3 +30,9 @@ it('handles an empty document and formats Brazilian currency and dates', functio
         ->and(BrazilianFormat::formatCurrency(1234567))->toBe('R$ 12.345,67')
         ->and(BrazilianFormat::formatDate(CarbonImmutable::parse('2026-09-14')))->toBe('14/09/2026');
 });
+
+it('formats an alphanumeric CNPJ', function () {
+    expect(BrazilianFormat::formatDocument('12abc34501de35'))->toBe('12.ABC.345/01DE-35')
+        ->and(BrazilianFormat::documentLabel('12ABC34501DE35'))->toBe('CNPJ')
+        ->and(BrazilianFormat::documentLabel('1234567890A'))->toBeNull();
+});

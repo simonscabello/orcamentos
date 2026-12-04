@@ -6,6 +6,7 @@ import { Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { useUnsavedChanges } from '@/hooks/use-unsaved-changes';
 import { focusFirstError } from '@/lib/form-errors';
+import { formatPhone, maskDocument, maskPhone } from '@/lib/format';
 
 type Business = {
     name: string;
@@ -19,8 +20,12 @@ export default function BusinessEdit({ business }: { business: Business }) {
     const form = useForm({
         name: business.name || '',
         owner_name: business.owner_name || '',
-        phone: business.phone || '',
-        document: business.document || '',
+        // Já abre formatado; valores fora do padrão aparecem como foram salvos.
+        phone: formatPhone(business.phone),
+        document:
+            (business.document ?? '').replace(/[^0-9A-Za-z]/g, '').length <= 14
+                ? maskDocument(business.document ?? '')
+                : (business.document ?? ''),
         address: business.address || '',
     });
 
@@ -103,7 +108,10 @@ export default function BusinessEdit({ business }: { business: Business }) {
                                 autoComplete="tel"
                                 value={form.data.phone}
                                 onChange={(event) =>
-                                    form.setData('phone', event.target.value)
+                                    form.setData(
+                                        'phone',
+                                        maskPhone(event.target.value),
+                                    )
                                 }
                                 placeholder="(00) 00000-0000"
                             />
@@ -120,11 +128,18 @@ export default function BusinessEdit({ business }: { business: Business }) {
                             <Input
                                 {...field}
                                 name="document"
-                                inputMode="numeric"
+                                // Teclado com letras: o CNPJ alfanumérico pode ter letras.
+                                autoCapitalize="characters"
+                                autoCorrect="off"
+                                spellCheck={false}
                                 value={form.data.document}
                                 onChange={(event) =>
-                                    form.setData('document', event.target.value)
+                                    form.setData(
+                                        'document',
+                                        maskDocument(event.target.value),
+                                    )
                                 }
+                                placeholder="000.000.000-00 ou 00.000.000/0000-00"
                             />
                         )}
                     </Field>
